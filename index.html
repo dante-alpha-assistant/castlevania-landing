@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Castlevania: Midnight Requiem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{--blood:#8b0000;--blood-bright:#c41e3a;--gold:#c9a84c;--gold-dim:#8a6d2b;--bg:#0a0a0f;--bg2:#0d0d14;--text:#e0ddd5;--dim:#9a9790}
+    html{scroll-behavior:smooth}
+    body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+    h1,h2,h3{font-family:'Cinzel',serif}
+    nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,10,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(139,0,0,.3);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center}
+    nav .logo{font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);letter-spacing:3px}
+    nav ul{list-style:none;display:flex;gap:2rem}
+    nav a{color:var(--dim);text-decoration:none;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;transition:color .3s}
+    nav a:hover{color:var(--gold)}
+    .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(139,0,0,.15) 0%,transparent 70%),linear-gradient(180deg,var(--bg) 0%,#0d0d14 100%);padding:2rem;position:relative}
+    .hero-subtitle{font-family:'Cinzel',serif;font-size:clamp(.8rem,2vw,1rem);color:var(--gold);letter-spacing:8px;text-transform:uppercase;margin-bottom:1rem}
+    .hero h1{font-size:clamp(2.5rem,8vw,6rem);font-weight:900;line-height:1.1;background:linear-gradient(180deg,#fff 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+    .hero-tagline{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--dim);max-width:600px;margin-bottom:2rem;font-weight:300}
+    .countdown{display:flex;gap:1.5rem;margin-bottom:2.5rem}
+    .countdown-item{text-align:center}
+    .countdown-item .num{display:block;font-family:'Cinzel',serif;font-size:2.5rem;font-weight:700;color:var(--blood-bright)}
+    .countdown-item .label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim)}
+    .cta{display:inline-block;padding:1rem 3rem;background:linear-gradient(135deg,var(--blood) 0%,var(--blood-bright) 100%);color:#fff;font-family:'Cinzel',serif;font-size:1rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(196,30,58,.5);transition:all .3s;cursor:pointer}
+    .cta:hover{background:linear-gradient(135deg,var(--blood-bright) 0%,#e02050 100%);box-shadow:0 0 30px rgba(196,30,58,.4);transform:translateY(-2px)}
+    section{padding:6rem 2rem}
+    .section-title{text-align:center;font-size:clamp(1.5rem,4vw,2.5rem);color:var(--gold);margin-bottom:1rem;letter-spacing:3px}
+    .section-subtitle{text-align:center;color:var(--dim);max-width:600px;margin:0 auto 3rem;font-weight:300}
+    .gallery-section{background:var(--bg2)}
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+    .gallery-item{aspect-ratio:16/9;background:linear-gradient(135deg,#1a1a25,#12121c);border:1px solid rgba(139,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;transition:border-color .3s,box-shadow .3s;position:relative}
+    .gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(139,0,0,.15) 100%)}
+    .gallery-item:hover{border-color:var(--blood-bright);box-shadow:0 0 20px rgba(139,0,0,.2)}
+    .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;max-width:1100px;margin:0 auto}
+    .feature-card{background:rgba(13,13,20,.8);border:1px solid rgba(201,168,76,.1);padding:2rem;text-align:center;transition:border-color .3s,transform .3s}
+    .feature-card:hover{border-color:var(--gold-dim);transform:translateY(-4px)}
+    .feature-icon{font-size:2.5rem;margin-bottom:1rem}
+    .feature-card h3{font-size:1.1rem;color:var(--gold);margin-bottom:.75rem;letter-spacing:1px}
+    .feature-card p{color:var(--dim);font-size:.9rem;font-weight:300}
+    .preorder-section{background:radial-gradient(ellipse at 50% 50%,rgba(139,0,0,.1) 0%,transparent 70%),var(--bg2);text-align:center}
+    .preorder-section .price{font-family:'Cinzel',serif;font-size:2.5rem;color:var(--gold);margin-bottom:.5rem}
+    .preorder-section .price-note{color:var(--dim);font-size:.85rem;margin-bottom:2rem}
+    .platforms{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;color:var(--dim);font-size:.85rem;letter-spacing:1px}
+    footer{padding:3rem 2rem;text-align:center;border-top:1px solid rgba(139,0,0,.2);color:var(--dim);font-size:.8rem}
+    .scroll-indicator{position:absolute;bottom:2rem;animation:bounce 2s infinite}
+    .scroll-indicator span{display:block;width:20px;height:20px;border-right:2px solid var(--gold-dim);border-bottom:2px solid var(--gold-dim);transform:rotate(45deg);margin:0 auto}
+    @keyframes bounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(10px);opacity:1}}
+    @media(max-width:768px){nav ul{display:none}.countdown{gap:1rem}.countdown-item .num{font-size:1.8rem}section{padding:4rem 1.5rem}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Castlevania</div>
+    <ul>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#preorder">Pre-Order</a></li>
+    </ul>
+  </nav>
+  <section class="hero">
+    <p class="hero-subtitle">A New Chapter Awakens</p>
+    <h1>Midnight<br>Requiem</h1>
+    <p class="hero-tagline">Descend into Dracula's fortress once more. The whip cracks again in a new gothic action-adventure forged in darkness.</p>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item"><span class="num" id="cd-days">--</span><span class="label">Days</span></div>
+      <div class="countdown-item"><span class="num" id="cd-hours">--</span><span class="label">Hours</span></div>
+      <div class="countdown-item"><span class="num" id="cd-mins">--</span><span class="label">Minutes</span></div>
+      <div class="countdown-item"><span class="num" id="cd-secs">--</span><span class="label">Seconds</span></div>
+    </div>
+    <a href="#preorder" class="cta">Pre-Order Now</a>
+    <div class="scroll-indicator"><span></span></div>
+  </section>
+  <section class="gallery-section" id="gallery">
+    <h2 class="section-title">Screenshots</h2>
+    <p class="section-subtitle">Behold the darkness that awaits within the castle walls.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">Castle Entrance</div>
+      <div class="gallery-item">Clock Tower</div>
+      <div class="gallery-item">Dracula's Throne</div>
+      <div class="gallery-item">Underground Catacombs</div>
+      <div class="gallery-item">Boss Battle</div>
+      <div class="gallery-item">Moonlit Courtyard</div>
+    </div>
+  </section>
+  <section id="features">
+    <h2 class="section-title">Gameplay</h2>
+    <p class="section-subtitle">A modern vision of the legendary vampire hunter saga.</p>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">⚔️</div><h3>Combat System</h3><p>Fluid whip combat with sub-weapons, magic spells, and devastating combos against legions of the undead.</p></div>
+      <div class="feature-card"><div class="feature-icon">🏰</div><h3>Explore the Castle</h3><p>A sprawling interconnected castle with hidden passages, cursed relics, and secrets in every shadow.</p></div>
+      <div class="feature-card"><div class="feature-icon">🌙</div><h3>Day/Night Cycle</h3><p>The castle transforms under moonlight. New enemies, paths, and powers emerge after dark.</p></div>
+      <div class="feature-card"><div class="feature-icon">🧛</div><h3>Branching Story</h3><p>Your choices shape the fate of the Belmont bloodline. Multiple endings await the worthy.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎵</div><h3>Gothic Soundtrack</h3><p>An orchestral score blending classic Castlevania melodies with haunting new compositions.</p></div>
+      <div class="feature-card"><div class="feature-icon">👻</div><h3>New Game+</h3><p>Unlock Alucard as a playable character with an entirely different moveset and story perspective.</p></div>
+    </div>
+  </section>
+  <section class="preorder-section" id="preorder">
+    <h2 class="section-title">Claim Your Destiny</h2>
+    <p class="section-subtitle">Pre-order now and receive the Belmont Legacy Pack — exclusive weapons, armor, and a digital artbook.</p>
+    <div class="price">$59.99</div>
+    <p class="price-note">Standard Edition · Digital Download</p>
+    <div class="platforms"><span>PlayStation 5</span><span>Xbox Series X|S</span><span>Nintendo Switch 2</span><span>PC (Steam)</span></div>
+    <a href="#" class="cta">Pre-Order Now</a>
+  </section>
+  <footer>
+    <p>&copy; 2026 Konami Digital Entertainment. Castlevania is a registered trademark. All rights reserved.</p>
+    <p style="margin-top:.5rem;color:#555">This is a fictional test project — not a real product.</p>
+  </footer>
+  <script>
+    const target=new Date('2026-10-31T00:00:00Z').getTime();
+    function tick(){const d=Math.max(0,target-Date.now()),D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);document.getElementById('cd-days').textContent=D;document.getElementById('cd-hours').textContent=String(H).padStart(2,'0');document.getElementById('cd-mins').textContent=String(M).padStart(2,'0');document.getElementById('cd-secs').textContent=String(S).padStart(2,'0')}
+    tick();setInterval(tick,1000);
+  </script>
+</body>
+</html>
